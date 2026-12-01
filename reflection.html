@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reflection on design choices, challenges and lessons learned.">
+<meta name="author" content="Afiq Zahein">
+<title>Reflection | Afiq Zahein | IMD318</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+ <a class="brand" href="../index.html">Afiq Zahein<small>IMD318 Personal Website</small></a>
+ <nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../pages/biodata.html">Biodata</a></li><li><a href="../pages/experience.html">Experience</a></li><li><a href="../pages/education.html">Education</a></li><li><a href="../pages/family.html">Family</a></li><li><a href="../pages/gallery.html">Gallery</a></li><li><a href="../pages/links.html">Links</a></li><li><a href="../pages/contact.html">Contact</a></li><li><a href="../pages/sitemap.html">Site Map</a></li><li><a href="../pages/reflection.html" aria-current="page">Reflection</a></li></ul></nav>
+ <div class="tools" role="group" aria-label="Search and accessibility tools">
+  <input id="search" list="pagelist" type="search" placeholder="Search site..." aria-label="Search this site"><datalist id="pagelist"></datalist>
+  <button id="textonly" type="button" title="Toggle text-only mode">Text-only</button>
+  <button id="fminus" type="button" aria-label="Smaller text">A-</button><button id="fplus" type="button" aria-label="Larger text">A+</button>
+ </div>
+</header>
+<main id="main">
+
+<h1>Reflection</h1>
+<section id="design">
+ <h2>Design choices</h2>
+ <p>I chose a burgundy, purple, white and nude palette because I wanted the website to feel professional but still warm. I followed the 60-30-10 rule: warm white and nude fill most of the screen, purple frames the header, footer and key cards, and burgundy is kept for buttons and links so they stand out. I also checked the contrast between text and background so the pages stay easy to read.</p>
+
+ <div class="tw"><table><caption>Colour palette</caption><thead><tr><th scope="col">Role</th><th scope="col">Colour</th><th scope="col">Hex</th><th scope="col">Used for</th></tr></thead><tbody>
+ <tr><td>Primary 60%</td><td>Warm white</td><td>#FBF7F4</td><td>Page background</td></tr>
+ <tr><td>Primary 60%</td><td>Nude</td><td>#F0E2D6</td><td>Cards, surfaces</td></tr>
+ <tr><td>Secondary 30%</td><td>Deep purple</td><td>#4B2A5E</td><td>Header, footer, headings</td></tr>
+ <tr><td>Secondary 30%</td><td>Plum</td><td>#6B4A7E</td><td>Accents, bars</td></tr>
+ <tr><td>Accent 10%</td><td>Burgundy</td><td>#7A1E3A</td><td>Buttons, links</td></tr>
+ <tr><td>Text</td><td>Dark aubergine</td><td>#2A1A2E</td><td>Body text</td></tr></tbody></table></div>
+
+ <p>I kept the navigation bar, search box and site map the same on every page so visitors do not get lost. I also added a text-only mode, adjustable text size and alt text on every image, because I wanted the site to be usable for more people.</p>
+ <p>For movement, I used small touches instead of heavy effects: skill bars that fill as they scroll into view, an image map that highlights each shape on hover, and a gallery with category filters and a lightbox. I wanted the pages to feel alive without distracting from the content.</p>
+ <p>I used real photos of my family, schools, internship and friends so the website shows my own story, not a generic template.</p>
+</section>
+<section><h2>Challenges</h2><ol><li>Keeping the navigation the same on every page.</li><li>Making the image map coordinates match the picture.</li><li>Writing JavaScript for the clock and search without libraries.</li></ol></section>
+<section><h2>Lessons learned</h2><ul class="heart"><li>Plan the structure before writing code.</li><li>Accessibility helps everyone, not only some users.</li><li>Comments and clear file names save time.</li><li>Testing every link on GitHub Pages catches path mistakes early.</li></ul></section>
+
+</main>
+<a class="btn" id="up" href="#main">Back to top</a>
+<footer>
+ <p><strong>Statement of responsibility:</strong> This website is created and owned by Afiq Zahein (2024425988), Universiti Teknologi MARA (UiTM) Cawangan Johor, for the course IMD318. All content is my own work.</p>
+ <p>Created: <time datetime="2026-12-01">1 December 2026</time> | Last updated: <time datetime="2026-12-01">1 December 2026</time> | Contact: <a href="mailto:2024425988@student.uitm.edu.my">2024425988@student.uitm.edu.my</a> | <a href="../pages/sitemap.html">Site map</a></p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="../js/script.js"></script>
+</body>
+</html>

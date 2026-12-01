@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Image gallery, video and sound of Afiq Zahein.">
+<meta name="author" content="Afiq Zahein">
+<title>Gallery | Afiq Zahein | IMD318</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+ <a class="brand" href="../index.html">Afiq Zahein<small>IMD318 Personal Website</small></a>
+ <nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../pages/biodata.html">Biodata</a></li><li><a href="../pages/experience.html">Experience</a></li><li><a href="../pages/education.html">Education</a></li><li><a href="../pages/family.html">Family</a></li><li><a href="../pages/gallery.html" aria-current="page">Gallery</a></li><li><a href="../pages/links.html">Links</a></li><li><a href="../pages/contact.html">Contact</a></li><li><a href="../pages/sitemap.html">Site Map</a></li><li><a href="../pages/reflection.html">Reflection</a></li></ul></nav>
+ <div class="tools" role="group" aria-label="Search and accessibility tools">
+  <input id="search" list="pagelist" type="search" placeholder="Search site..." aria-label="Search this site"><datalist id="pagelist"></datalist>
+  <button id="textonly" type="button" title="Toggle text-only mode">Text-only</button>
+  <button id="fminus" type="button" aria-label="Smaller text">A-</button><button id="fplus" type="button" aria-label="Larger text">A+</button>
+ </div>
+</header>
+<main id="main">
+
+<h1>Gallery</h1>
+<p>Moments from my family, studies and internship. Pick a category, then click a photo to enlarge it.</p>
+
+<div class="filters" role="group" aria-label="Filter gallery by category">
+ <button class="btn alt" type="button" data-f="all" aria-pressed="true">All</button>
+ <button class="btn alt" type="button" data-f="family" aria-pressed="false">Family</button>
+ <button class="btn alt" type="button" data-f="programme" aria-pressed="false">Programme</button>
+ <button class="btn alt" type="button" data-f="internship" aria-pressed="false">Internship</button>
+ <button class="btn alt" type="button" data-f="study" aria-pressed="false">Study</button>
+</div>
+
+<section id="gallery" class="gallery">
+ <figure class="gitem reveal" data-c="family"><a href="#img1"><img src="../images/gambar_family_gallery.jpeg" alt="Afiq Zahein together with his family" width="1200" height="900" loading="lazy"></a><figcaption><strong>With my family</strong><br>The people who support me the most.</figcaption></figure>
+ <figure class="gitem reveal" data-c="programme"><a href="#img2"><img src="../images/gambar_program_sulam.jpeg" alt="Course mates during the UiTM-MCMC SULAM programme rehearsal" width="1200" height="900" loading="lazy"></a><figcaption><strong>SULAM rehearsal</strong><br>With my course mates before the programme.</figcaption></figure>
+ <figure class="gitem reveal" data-c="internship"><a href="#img3"><img src="../images/gambar_habis_intern.jpeg" alt="End of internship with senior officers and my industry supervisor at PPD Petaling Perdana" width="1200" height="900" loading="lazy"></a><figcaption><strong>End of internship</strong><br>With senior officers and my industry supervisor, PPD Petaling Perdana.</figcaption></figure>
+ <figure class="gitem reveal" data-c="internship"><a href="#img4"><img src="../images/gambar_kawan_intern.jpeg" alt="Friends at PPD Petaling Perdana on the last day of internship" width="1200" height="900" loading="lazy"></a><figcaption><strong>Last day at PPD</strong><br>With my friends at PPD Petaling Perdana.</figcaption></figure>
+ <figure class="gitem reveal" data-c="internship"><a href="#img5"><img src="../images/gambar_program_mmu_intern.jpeg" alt="Afiq Zahein during an internship programme at MMU" width="1200" height="900" loading="lazy"></a><figcaption><strong>MMU programme</strong><br>Taking part in a programme during my internship.</figcaption></figure>
+ <figure class="gitem reveal" data-c="study"><a href="#img6"><img src="../images/gambar_group_assignment.jpeg" alt="Group assignment team photo" width="1200" height="900" loading="lazy"></a><figcaption><strong>Group assignment</strong><br>Working with my team on a course project.</figcaption></figure>
+</section>
+
+<div class="lb" id="img1"><img src="../images/gambar_family_gallery.jpeg" alt="With my family, full size"><p>With my family (1 / 6)</p><div class="lbnav"><a href="#img6">&laquo; Previous</a><a href="#gallery">Close</a><a href="#img2">Next &raquo;</a></div></div>
+<div class="lb" id="img2"><img src="../images/gambar_program_sulam.jpeg" alt="SULAM rehearsal, full size"><p>SULAM rehearsal (2 / 6)</p><div class="lbnav"><a href="#img1">&laquo; Previous</a><a href="#gallery">Close</a><a href="#img3">Next &raquo;</a></div></div>
+<div class="lb" id="img3"><img src="../images/gambar_habis_intern.jpeg" alt="End of internship, full size"><p>End of internship (3 / 6)</p><div class="lbnav"><a href="#img2">&laquo; Previous</a><a href="#gallery">Close</a><a href="#img4">Next &raquo;</a></div></div>
+<div class="lb" id="img4"><img src="../images/gambar_kawan_intern.jpeg" alt="Last day at PPD, full size"><p>Last day at PPD (4 / 6)</p><div class="lbnav"><a href="#img3">&laquo; Previous</a><a href="#gallery">Close</a><a href="#img5">Next &raquo;</a></div></div>
+<div class="lb" id="img5"><img src="../images/gambar_program_mmu_intern.jpeg" alt="MMU programme, full size"><p>MMU programme (5 / 6)</p><div class="lbnav"><a href="#img4">&laquo; Previous</a><a href="#gallery">Close</a><a href="#img6">Next &raquo;</a></div></div>
+<div class="lb" id="img6"><img src="../images/gambar_group_assignment.jpeg" alt="Group assignment, full size"><p>Group assignment (6 / 6)</p><div class="lbnav"><a href="#img5">&laquo; Previous</a><a href="#gallery">Close</a><a href="#img1">Next &raquo;</a></div></div>
+<section id="media" class="grid">
+  <div class="card"><h2>Video: Form 5 classmates</h2>
+  <video class="vid" controls preload="metadata" aria-label="Video of my Form 5 classmates in high school">
+   <source src="../media/video_classmates_highschools.mp4" type="video/mp4">
+   Your browser does not support video. <a href="../media/video_classmates_highschools.mp4">Download the video</a>.
+  </video>
+  <p><small>My Form 5 classmates in high school. A memory I will always keep.</small></p></div>
+</section>
+  <div class="card lav"><h2>Sound</h2>
+  <p><strong>My favourite song: &ldquo;Daisies&rdquo; by Justin Bieber</strong></p>
+  <audio controls preload="none" aria-label="My favourite song, Daisies by Justin Bieber">
+   <source src="../media/music.mp3" type="audio/mpeg">
+   Your browser does not support audio.
+  </audio>
+  <p><small>Song by Justin Bieber, included for personal and educational use only.</small></p>
+ </div>
+</main>
+<a class="btn" id="up" href="#main">Back to top</a>
+<footer>
+ <p><strong>Statement of responsibility:</strong> This website is created and owned by Afiq Zahein (2024425988), Universiti Teknologi MARA (UiTM) Cawangan Johor, for the course IMD318. All content is my own work.</p>
+ <p>Created: <time datetime="2026-12-01">1 December 2026</time> | Last updated: <time datetime="2026-12-01">1 December 2026</time> | Contact: <a href="mailto:2024425988@student.uitm.edu.my">afiqzahein@student.uitm.edu.my</a> | <a href="../pages/sitemap.html">Site map</a></p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="../js/script.js"></script>
+</body>
+</html>

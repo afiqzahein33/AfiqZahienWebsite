@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Personal resume and biodata website of Afiq Zahein, UiTM Information Management student.">
+<meta name="author" content="Afiq Zahein">
+<title>Home | Afiq Zahein | IMD318</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ===== Palette (60-30-10) ===== */
+:root{
+  --bg:#FBF7F4; --nude:#F0E2D6; --purple:#4B2A5E; --plum:#6B4A7E;
+  --wine:#7A1E3A; --ink:#2A1A2E; --lav:#EFE6F4; --line:#DCCBBD; --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px;font-size:100%}
+body{margin:0;font-family:Nunito,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;color:var(--purple);line-height:1.25;margin:0 0 .6rem}
+h1{font-size:2.1rem} h2{font-size:1.5rem} h3{font-size:1.15rem}
+a{color:var(--wine)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #C58BE0;outline-offset:2px}
+img{max-width:100%;height:auto}
+main{max-width:1100px;margin:0 auto;padding:1.5rem 1rem 3rem}
+main section{margin-block:1.5rem}
+h1:focus{outline:none}
+
+.skip{position:absolute;left:-999px;top:0;background:var(--wine);color:#fff;padding:.6rem 1rem;z-index:100;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+
+/* ===== Header ===== */
+.top{background:var(--purple);color:#fff;position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;justify-content:space-between;padding:.6rem 1rem;box-shadow:0 2px 8px rgba(42,26,46,.3)}
+.brand{color:#fff;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.3rem;line-height:1.1}
+.brand small{display:block;font-family:Nunito,sans-serif;font-weight:400;font-size:.72rem;opacity:.85}
+.top nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.2rem}
+.top nav a{color:#fff;text-decoration:none;padding:.35rem .7rem;border-radius:999px;font-size:.92rem;display:block}
+.top nav a:hover{background:var(--plum)}
+.top nav a[aria-current="page"]{background:var(--nude);color:var(--purple);font-weight:700}
+.tools{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.tools input{padding:.4rem .8rem;border-radius:999px;border:0;min-width:170px;font:inherit;font-size:.9rem}
+.tools button{background:var(--plum);color:#fff;border:1px solid #fff5;border-radius:8px;padding:.35rem .7rem;font:inherit;font-size:.85rem;cursor:pointer}
+.tools button:hover,.tools button[aria-pressed="true"]{background:var(--wine)}
+@media(max-width:900px){.top{position:static}html{scroll-padding-top:10px}}
+
+/* ===== Pages (single-file router) ===== */
+.page{display:none}
+.page.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== Buttons ===== */
+.btn{display:inline-block;background:var(--wine);color:#fff;text-decoration:none;border:2px solid var(--wine);border-radius:999px;padding:.5rem 1.2rem;font:inherit;font-weight:700;cursor:pointer;margin:.2rem .2rem .2rem 0}
+.btn:hover{background:var(--purple);border-color:var(--purple)}
+.btn.alt{background:transparent;color:var(--wine)}
+.btn.alt:hover,.btn.alt[aria-pressed="true"]{background:var(--wine);color:#fff;border-color:var(--wine)}
+#up{position:fixed;right:1rem;bottom:1rem;z-index:40;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+
+/* ===== Cards & grids ===== */
+.card{background:var(--nude);border-radius:var(--r);padding:1.2rem 1.4rem;margin-block:1rem}
+.card.lav{background:var(--lav)}
+.card.dark{background:var(--purple);color:#fff}
+.card.dark h2,.card.dark h3{color:#fff}
+.card.dark a{color:#FFD9E6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.grid>.card{margin:0}
+
+/* ===== Hero ===== */
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;align-items:center;background:var(--nude);border-radius:22px;padding:2rem}
+.hero img{border-radius:50%;justify-self:center;object-fit:cover;width:min(100%,300px);aspect-ratio:1;border:6px solid var(--purple)}
+.hero h1{font-size:2.4rem}
+.lead{font-size:1.25rem}
+#typed{color:var(--wine);font-weight:700;border-right:2px solid var(--wine);padding-right:3px}
+#greet{color:var(--plum);font-weight:700;margin:0}
+.clock{margin-top:1rem;display:inline-flex;gap:.7rem;align-items:center;background:var(--purple);color:#fff;border-radius:10px;padding:.4rem .9rem;font-size:.9rem}
+.clock b{font-variant-numeric:tabular-nums;font-size:1.1rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero img{order:-1}}
+
+/* ===== Skills ===== */
+.sk{display:flex;justify-content:space-between;margin:.8rem 0 .2rem;font-weight:600}
+.bar,.gp{background:#dccbe5;border-radius:999px;overflow:hidden}
+.bar{height:12px}
+.bar i,.gp i{display:block;height:100%;background:linear-gradient(90deg,var(--plum),var(--wine));border-radius:999px;width:var(--w)}
+.js .bar i{width:0;transition:width 1.2s ease}
+.js .bar.in i{width:var(--w)}
+.gp{height:6px;margin-top:4px;max-width:140px}
+
+/* ===== Lists ===== */
+.heart,.dash,.img{list-style:none;padding-left:0}
+.heart li,.dash li,.img li{position:relative;padding-left:1.6rem;margin:.35rem 0}
+.heart li::before{content:"\2665";position:absolute;left:0;color:var(--wine)}
+.dark .heart li::before{color:#F2A7C0}
+.dash li::before{content:"\2013";position:absolute;left:.2rem;color:#F2A7C0}
+.img li::before{content:"\27A4";position:absolute;left:0;color:var(--plum)}
+.alpha{list-style:lower-alpha}
+.sq{list-style:square}
+
+/* ===== Tables ===== */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;overflow:hidden}
+caption{caption-side:top;text-align:left;font-weight:700;color:var(--purple);padding:.5rem 0;font-size:1.05rem}
+th,td{border:1px solid var(--line);padding:.55rem .8rem;text-align:left;vertical-align:top}
+thead th{background:var(--purple);color:#fff}
+tbody th[scope="row"]{background:var(--nude);color:var(--purple)}
+tfoot td{background:var(--lav);font-weight:700}
+tbody tr:hover td{background:#faf3fc}
+mark{background:#F6D98A;padding:.1rem .4rem;border-radius:4px;color:var(--ink)}
+blockquote{border-left:5px solid var(--wine);background:var(--lav);margin:1rem 0;padding:.8rem 1.2rem;font-style:italic;border-radius:0 10px 10px 0}
+pre{background:var(--ink);color:#F3E9F7;padding:1rem;border-radius:10px;overflow-x:auto;font-size:.9rem}
+details{background:var(--nude);border-radius:10px;padding:.7rem 1rem;margin-block:1rem}
+summary{cursor:pointer;font-weight:700;color:var(--purple)}
+address{font-style:normal;line-height:1.9}
+
+/* ===== Image map ===== */
+.mapwrap{max-width:600px;margin:1rem auto}
+.mapwrap svg{width:100%;height:auto;background:#fff;border-radius:var(--r);border:2px solid var(--nude)}
+.mapwrap .shape{fill:var(--plum);transition:fill .2s}
+.mapwrap a:hover .shape,.mapwrap a:focus .shape{fill:var(--wine)}
+.mapwrap a{outline:none}
+.mapwrap a:focus .shape{stroke:#C58BE0;stroke-width:5}
+.mapwrap text{fill:#fff;font:700 18px Nunito,sans-serif;text-anchor:middle;pointer-events:none}
+#mapinfo{text-align:center}
+
+/* ===== Education ===== */
+.schools{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.school figure{margin:0;background:var(--nude);border-radius:var(--r);overflow:hidden;height:100%}
+.school img,.gitem img,.famgrid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e7d8cb}
+.school figcaption{padding:1rem}
+.yr{display:inline-block;background:var(--purple);color:#fff;border-radius:999px;padding:.1rem .8rem;font-size:.8rem}
+
+/* ===== Family ===== */
+.famgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.famgrid figure{margin:0;padding:0;overflow:hidden;text-align:center}
+.famgrid figcaption{padding:.8rem}
+.famgrid .parents{grid-column:1/-1}
+.famgrid .parents img{aspect-ratio:16/9}
+
+/* ===== Gallery ===== */
+.filters{margin-block:1rem}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.gitem{margin:0;background:var(--nude);border-radius:var(--r);overflow:hidden}
+.gitem[hidden]{display:none}
+.gitem a{display:block}
+.gitem img{transition:transform .3s}
+.gitem a:hover img{transform:scale(1.04)}
+.gitem figcaption{padding:.8rem 1rem;font-size:.92rem}
+.gitem{overflow:hidden}
+.vid{width:100%;border-radius:10px;background:#000}
+audio{width:100%}
+
+/* ===== Lightbox ===== */
+#lb{position:fixed;inset:0;background:rgba(42,26,46,.94);z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:1rem;color:#fff}
+#lb.open{display:flex}
+#lb img{max-width:min(94vw,1000px);max-height:72vh;border-radius:10px;object-fit:contain}
+#lb p{margin:0;font-weight:700}
+#lb .lbnav{display:flex;gap:.6rem}
+#lb button{background:var(--nude);color:var(--purple);border:0;border-radius:999px;padding:.5rem 1.1rem;font:inherit;font-weight:700;cursor:pointer}
+#lb button:hover{background:#fff}
+
+/* ===== Links ===== */
+.linkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.bigcard{display:block;background:var(--nude);border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.bigcard:hover{transform:translateY(-4px);box-shadow:0 8px 18px rgba(75,42,94,.25)}
+.bigcard img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#e7d8cb}
+.bigcard span{display:block;padding:.8rem 1rem}
+.bigcard small{display:block;color:var(--plum)}
+
+/* ===== Form ===== */
+form label{display:block;font-weight:700;margin-top:.8rem}
+form input,form textarea{width:100%;padding:.55rem .8rem;border:2px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+form input[aria-invalid="true"],form textarea[aria-invalid="true"]{border-color:var(--wine)}
+.err{color:var(--wine);font-size:.85rem;font-weight:700;margin:.2rem 0 0;min-height:1em}
+
+/* ===== Footer & toast ===== */
+footer{background:var(--purple);color:#fff;padding:1.2rem 1rem;font-size:.88rem;text-align:center}
+footer p{max-width:1000px;margin:.4rem auto}
+footer a{color:#FFD9E6}
+#toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:10px;opacity:0;pointer-events:none;transition:.3s;z-index:300;max-width:90vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Reveal ===== */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ===== Text-only mode ===== */
+.textonly img,.textonly video,.textonly audio,.textonly .mapwrap{display:none!important}
+.textonly body{background:#fff}
+.textonly .hero,.textonly .card,.textonly .gitem,.textonly .school figure,.textonly .bigcard{background:#fff;border:1px solid #999;box-shadow:none}
+.textonly *{animation:none!important;transition:none!important}
+.textonly .reveal{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .js .bar i{width:var(--w)}
+}
+@media print{.top,#up,footer .tools,#toast{display:none}.page{display:block!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skiplink">Skip to main content</a>
+
+<!-- ===== Shared header ===== -->
+<header class="top">
+ <a class="brand" href="#home">Afiq Zahein<small>IMD318 Personal Website</small></a>
+ <nav aria-label="Main navigation"><ul>
+  <li><a href="#home">Home</a></li>
+  <li><a href="#biodata">Biodata</a></li>
+  <li><a href="#experience">Experience</a></li>
+  <li><a href="#education">Education</a></li>
+  <li><a href="#family">Family</a></li>
+  <li><a href="#gallery">Gallery</a></li>
+  <li><a href="#links">Links</a></li>
+  <li><a href="#contact">Contact</a></li>
+  <li><a href="#sitemap">Site Map</a></li>
+  <li><a href="#reflection">Reflection</a></li>
+ </ul></nav>
+ <div class="tools" role="group" aria-label="Search and accessibility tools">
+  <input id="search" list="pagelist" type="search" placeholder="Search site..." aria-label="Search this site"><datalist id="pagelist"></datalist>
+  <button id="textonly" type="button" aria-pressed="false" title="Toggle text-only mode">Text-only</button>
+  <button id="fminus" type="button" aria-label="Smaller text">A-</button><button id="fplus" type="button" aria-label="Larger text">A+</button>
+ </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ================= HOME ================= -->
+<div class="page" id="home" data-title="Home">
+ <section class="hero">
+  <div>
+   <p id="greet">Welcome!</p>
+   <h1 tabindex="-1">Hi, I am Afiq Zahein</h1>
+   <p class="lead">I am an <span id="typed" aria-label="Information Management student">Information Management student</span></p>
+   <p>I like keeping things organized, designing clean web pages and making information simple to read.</p>
+   <a class="btn" href="#contact">Let's connect!</a>
+   <a class="btn alt" href="#biodata">Get to know me</a>
+   <div class="clock" aria-label="Current time in Malaysia"><span id="today"></span><b id="clock">--:--:--</b></div>
+  </div>
+  <img src="images/biodata_picture.jpeg" alt="Illustrated portrait of Afiq Zahein in purple and nude tones" width="300" height="300">
+ </section>
+
+ <section id="highlights" class="card lav">
+  <h2>Three things to know first</h2>
+  <ol>
+   <li>Jump to <a href="#about">About me</a>, where I explain what drives me.</li>
+   <li>See my <a href="#skills">skills</a> with proficiency levels.</li>
+   <li>Click the <a href="#map">interactive map</a> to explore my story.</li>
+  </ol>
+ </section>
+
+ <section id="about">
+  <h2>About me</h2>
+  <p>I am a <strong>Diploma in Information Management</strong> student at <abbr title="Universiti Teknologi MARA">UiTM</abbr> who enjoys organising <em>databases and metadata</em>, as well as building websites because it lets me explore my <u>creative side</u>. Real-world work experience has taught me how to stay committed, show up on time, build good relationships with everyone around me, and stay actively involved rather than staying in the background.</p>
+  <p>Outside of work and study, I recharge through daily futsal, workouts, running, reading, and listening to R&amp;B music. Looking ahead, I plan to continue my studies at the degree level before stepping straight into full-time work and taking <span style="color:#7A1E3A;font-weight:700">full responsibility for every role given to me</span>.</p>
+ </section>
+
+ <section id="skills" class="grid">
+  <div class="card">
+   <h2>Skills</h2>
+   <p class="sk">HTML <span class="pct" data-to="70">70%</span></p><div class="bar"><i style="--w:70%"></i></div>
+   <p class="sk">CSS <span class="pct" data-to="60">60%</span></p><div class="bar"><i style="--w:60%"></i></div>
+   <p class="sk">JavaScript (basic) <span class="pct" data-to="50">50%</span></p><div class="bar"><i style="--w:50%"></i></div>
+   <p class="sk">Records and information management <span class="pct" data-to="85">85%</span></p><div class="bar"><i style="--w:85%"></i></div>
+   <p class="sk">Microsoft Office <span class="pct" data-to="88">88%</span></p><div class="bar"><i style="--w:88%"></i></div>
+   <p class="sk">Microsoft Excel <span class="pct" data-to="85">85%</span></p><div class="bar"><i style="--w:85%"></i></div>
+  </div>
+  <div class="card dark">
+   <h2>What I bring</h2>
+   <ul class="heart"><li>Attention to detail</li><li>Clear, friendly writing</li><li>Teamwork and punctuality</li><li>Fast learner under pressure</li></ul>
+  </div>
+ </section>
+
+ <section id="map">
+  <h2>Explore my story</h2>
+  <p>Hover or tab to a shape to preview it, then click to open the page.</p>
+  <div class="mapwrap">
+   <svg viewBox="0 0 600 300" role="group" aria-label="Clickable map with three shapes: Biodata, Experience and Education" xmlns="http://www.w3.org/2000/svg">
+    <a href="#biodata" data-info="Personal details, goals and my profile card." aria-label="Biodata"><title>Biodata</title><rect class="shape" x="30" y="75" width="150" height="150" rx="12"/><text x="105" y="157">Biodata</text></a>
+    <a href="#experience" data-info="My internship and project roles in a timeline table." aria-label="Experience"><title>Experience</title><circle class="shape" cx="300" cy="150" r="75"/><text x="300" y="157">Experience</text></a>
+    <a href="#education" data-info="Learning path, academic results and skills matrix." aria-label="Education"><title>Education</title><rect class="shape" x="420" y="75" width="150" height="150" rx="12"/><text x="495" y="157">Education</text></a>
+   </svg>
+  </div>
+  <p id="mapinfo" class="card lav" aria-live="polite">Hover over a shape to see what is inside.</p>
+ </section>
+ <p><a href="#gallery" class="btn">See my gallery</a></p>
+</div>
+
+<!-- ================= BIODATA ================= -->
+<div class="page" id="biodata" data-title="Biodata">
+ <h1 tabindex="-1">Biodata</h1>
+ <p>On this page: <a href="#details">Personal details</a> | <a href="#goals">Goals</a> | <a href="#profilecard">Profile card</a> | <a href="#home">Back home</a></p>
+ <section id="details">
+  <div class="tw"><table>
+   <caption>Personal details</caption>
+   <thead><tr><th scope="col">Item</th><th scope="col">Information</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Full name</th><td>MUHAMMAD AFIQ ZAHEIN BIN ASARULNIZAM</td></tr>
+    <tr><th scope="row">Student ID</th><td>2024425988</td></tr>
+    <tr><th scope="row">Programme</th><td>Diploma in Information Management, <abbr title="Universiti Teknologi MARA">UiTM Cawangan Johor</abbr></td></tr>
+    <tr><th scope="row">Semester</th><td>5<sup>th</sup> semester</td></tr>
+    <tr><th scope="row">Date of birth</th><td>3 March 2006</td></tr>
+    <tr><th scope="row"><abbr title="Cumulative Grade Point Average">CGPA</abbr></th><td>3.28</td></tr>
+    <tr><th scope="row">Languages</th><td>Bahasa Melayu, English</td></tr>
+    <tr><th scope="row">Hobbies</th><td>Futsal, reading, learning new things</td></tr>
+   </tbody>
+  </table></div>
+ </section>
+ <section id="goals" class="grid">
+  <div class="card"><h2>Short-term goals</h2><ol class="alpha"><li>Finish my diploma with distinction</li><li>Complete assignments ahead of schedule and stay productive</li><li>Prepare and revise early before sitting for final tests and final exams</li><li>Prepare thoroughly before furthering my studies at the degree level</li></ol></div>
+  <div class="card lav"><h2>Long-term goals</h2><ul class="img"><li>Become an information professional</li><li>Study for a degree</li><li>Mentor juniors</li><li>Secure a stable career with a competitive salary</li></ul></div>
+ </section>
+ <section id="profilecard">
+  <blockquote>Information is only useful when someone can find it.</blockquote>
+  <pre>
+NAME     : MUHAMMAD AFIQ ZAHEIN BIN ASARULNIZAM
+ROLE     : Student of Information Management
+SKILLS   : HTML | CSS | JS | Records
+STATUS   : Final Semester Diploma Student
+  </pre>
+ </section>
+</div>
+
+<!-- ================= EXPERIENCE ================= -->
+<div class="page" id="experience" data-title="Experience">
+ <h1 tabindex="-1">Experience</h1>
+ <p>Jump to: <a href="#timeline">Timeline table</a> | <a href="#duties">Responsibilities</a> | <a href="#awards">Achievements</a></p>
+ <section id="timeline"><div class="tw"><table>
+  <caption>Experience timeline</caption>
+  <thead>
+   <tr><th rowspan="2" scope="col">Year</th><th colspan="3" scope="colgroup">Details</th></tr>
+   <tr><th scope="col">Role</th><th scope="col">Organisation</th><th scope="col">What I did</th></tr>
+  </thead>
+  <tbody>
+   <tr><th scope="row">2026</th><td>Industrial training (ICT &amp; General Administration)</td><td>Pejabat Pendidikan Daerah Petaling Perdana</td><td>Managed physical records and database tracking systems.</td></tr>
+   <tr><th scope="row">2025</th><td>Multirole cafe crew (semester break)</td><td>Qudap Cafe Alam Budiman</td><td>Handled cashier duties, prepared fresh drinks, served food and beverages, washed dishes, and maintained cafe cleanliness.</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="4">Total: 2 roles in 2 years</td></tr></tfoot>
+ </table></div></section>
+ <section id="duties" class="grid">
+  <div class="card"><h2>Daily responsibilities</h2><ol><li>Arrive early and prepare the workspace</li><li>Process tasks and requests by priority</li><li>Update the logbook and report to my supervisor</li><li>Organize digital and physical records</li><li>Maintain a clean, orderly work area</li></ol></div>
+  <div class="card lav"><h2>Strengths gained</h2><ul class="heart"><li>Time management</li><li>Customer service</li><li>Accurate record keeping</li><li>Adaptability and teamwork</li></ul></div>
+ </section>
+ <section id="awards" class="card dark"><h2>Achievements</h2>
+  <ul class="dash">
+   <li><strong>Dean&rsquo;s List, Semester 1</strong></li>
+   <li><strong>LDK Committee, UiTM&ndash;MCMC SULAM Programme</strong><br>Helped deliver a large-scale faculty and batch collaboration programme with MCMC as a Group Discussion (LDK) committee member.</li>
+   <li><strong>Top 4 Overall, MSSS Recurve Archery Qualification (Under-18, 2023)</strong><br>Majlis Sukan Sekolah Selangor.</li>
+   <li><strong>Top 10, PERKOM Run</strong> (Semester 1)</li>
+   <li><strong>Alpha Company Representative, Kesatria Negara Road Relay Run</strong> (Semester 1)</li>
+   <li><strong>Academic results:</strong> 5As in SPM, 3As in UPSR, and 8As in UPKK.</li>
+  </ul>
+ </section>
+</div>
+
+<!-- ================= EDUCATION ================= -->
+<div class="page" id="education" data-title="Education">
+ <h1 tabindex="-1">Education</h1>
+ <p><a href="#path">Learning path</a> | <a href="#results">Results</a> | <a href="#matrix">Skills matrix</a></p>
+ <section id="path">
+  <h2>Learning path</h2>
+  <p>Click any photo to see it in full size.</p>
+  <ol class="schools">
+   <li class="school reveal"><figure>
+    <a href="images/gambar_skkampungtunku.jpg" data-lb="schools" data-cap="SK Kampung Tunku"><img src="images/gambar_skkampungtunku.jpg" alt="Sekolah Kebangsaan Kampung Tunku" width="1200" height="675" loading="lazy"></a>
+    <figcaption><span class="yr">2012 &ndash; 2018</span><h3>Sekolah Kebangsaan Kampung Tunku</h3><p>Preschool and primary school. Achieved <strong>3As in UPSR</strong>.</p></figcaption>
+   </figure></li>
+   <li class="school reveal"><figure>
+    <a href="images/gambar_smskualaselangor.jpeg" data-lb="schools" data-cap="SMS Kuala Selangor"><img src="images/gambar_smskualaselangor.jpeg" alt="Sekolah Menengah Sains Kuala Selangor" width="1200" height="675" loading="lazy"></a>
+    <figcaption><span class="yr">2019 &ndash; 2023</span><h3>Sekolah Menengah Sains Kuala Selangor</h3><p>Secondary school. Achieved <strong>5As in SPM</strong>.</p></figcaption>
+   </figure></li>
+   <li class="school reveal"><figure>
+    <a href="images/gambar_uitm.jpg" data-lb="schools" data-cap="UiTM Segamat"><img src="images/gambar_uitm.jpg" alt="UiTM Segamat" width="1200" height="675" loading="lazy"></a>
+    <figcaption><span class="yr">2024 &ndash; present</span><h3>UiTM Segamat</h3><p>Diploma in Information Management. <strong>Dean&rsquo;s List, Semester 1</strong>.</p></figcaption>
+   </figure></li>
+  </ol>
+ </section>
+
+ <section id="results">
+  <h2>Academic results</h2>
+  <div class="tw"><table>
+   <caption>School examinations</caption>
+   <thead><tr><th scope="col">Exam</th><th scope="col">Subject</th><th scope="col">Grade</th></tr></thead>
+   <tbody><tr><th scope="row">UPKK</th><td>Overall result</td><td><strong>8A</strong></td></tr></tbody>
+   <tbody>
+    <tr><th scope="row" rowspan="6">UPSR</th><td>Bahasa Melayu (Pemahaman)</td><td>A</td></tr>
+    <tr><td>Bahasa Melayu (Penulisan)</td><td>A</td></tr>
+    <tr><td>Bahasa Inggeris (Pemahaman)</td><td>A</td></tr>
+    <tr><td>Bahasa Inggeris (Penulisan)</td><td>B</td></tr>
+    <tr><td>Matematik</td><td>B</td></tr>
+    <tr><td>Sains</td><td>B</td></tr>
+   </tbody>
+   <tbody>
+    <tr><th scope="row" rowspan="9">SPM</th><td>Bahasa Melayu</td><td>A</td></tr>
+    <tr><td>Bahasa Inggeris</td><td>A-</td></tr>
+    <tr><td>Pendidikan Islam</td><td>A-</td></tr>
+    <tr><td>Sejarah</td><td>A</td></tr>
+    <tr><td>Matematik</td><td>A</td></tr>
+    <tr><td>Matematik Tambahan</td><td>C+</td></tr>
+    <tr><td>Fizik</td><td>C</td></tr>
+    <tr><td>Kimia</td><td>D</td></tr>
+    <tr><td>Biologi</td><td>D</td></tr>
+   </tbody>
+  </table></div>
+
+  <div class="tw" style="margin-top:2rem"><table>
+   <caption>Diploma in Information Management, UiTM</caption>
+   <thead><tr><th scope="col">Semester</th><th scope="col">GPA</th><th scope="col">CGPA</th><th scope="col">Remark</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Semester 1</th><td>3.59<div class="gp" aria-hidden="true"><i style="--w:90%"></i></div></td><td>3.59</td><td><mark>Dean&rsquo;s List</mark></td></tr>
+    <tr><th scope="row">Semester 2</th><td>3.28<div class="gp" aria-hidden="true"><i style="--w:82%"></i></div></td><td>3.43</td><td>&ndash;</td></tr>
+    <tr><th scope="row">Semester 3</th><td>3.10<div class="gp" aria-hidden="true"><i style="--w:78%"></i></div></td><td>3.32</td><td>&ndash;</td></tr>
+    <tr><th scope="row">Semester 4</th><td>3.17<div class="gp" aria-hidden="true"><i style="--w:79%"></i></div></td><td>3.28</td><td>&ndash;</td></tr>
+   </tbody>
+   <tfoot><tr><td colspan="4">Current CGPA after 4 semesters: 3.28</td></tr></tfoot>
+  </table></div>
+ </section>
+
+ <section id="matrix" class="card"><div class="tw"><table>
+  <caption>Skills matrix</caption>
+  <thead><tr><th scope="col">Skill</th><th scope="col">Beginner</th><th scope="col">Good</th><th scope="col">Strong</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">HTML</th><td></td><td>&#10003;</td><td></td></tr>
+   <tr><th scope="row">CSS</th><td></td><td>&#10003;</td><td></td></tr>
+   <tr><th scope="row">JavaScript</th><td>&#10003;</td><td></td><td></td></tr>
+  </tbody>
+ </table></div></section>
+</div>
+
+<!-- ================= FAMILY ================= -->
+<div class="page" id="family" data-title="Family">
+ <h1 tabindex="-1">My Family</h1>
+ <p>Family is my first teacher. Meet the people who shaped who I am.</p>
+ <section class="famgrid">
+  <figure class="card parents"><img src="images/gambar_mama_papa_13.jpeg" alt="Photo of En. Asarulnizam and Pn. Zuraini together" width="800" height="600" loading="lazy"><figcaption><strong>En. Asarulnizam &amp; Pn. Zuraini</strong><br>Dad and Mom</figcaption></figure>
+  <figure class="card"><img src="images/gambar_afiq_myfamily.jpeg" alt="Photo of Muhammad Afiq Zahein" width="540" height="1170" loading="lazy"><figcaption><strong>Muhammad Afiq Zahein</strong><br>1st born</figcaption></figure>
+  <figure class="card"><img src="images/gambar_diknur.jpeg" alt="Photo of Nur Azreen Zumaiah" width="800" height="600" loading="lazy"><figcaption><strong>Nur Azreen Zumaiah</strong><br>2nd born</figcaption></figure>
+  <figure class="card"><img src="images/gambar_airis.jpeg" alt="Photo of Nur Airis Zahra" width="800" height="600" loading="lazy"><figcaption><strong>Nur Airis Zahra</strong><br>3rd born</figcaption></figure>
+  <figure class="card"><img src="images/gambar_acap.jpeg" alt="Photo of Muhammad Asyraf Zarif" width="800" height="600" loading="lazy"><figcaption><strong>Muhammad Asyraf Zarif</strong><br>Last born</figcaption></figure>
+ </section>
+ <section><div class="tw"><table>
+  <caption>Family overview</caption>
+  <thead><tr><th scope="col">Member</th><th scope="col">Name</th><th scope="col">Position</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Father</th><td>En. Asarulnizam</td><td>Dad</td></tr>
+   <tr><th scope="row">Mother</th><td>Pn. Zuraini</td><td>Mom</td></tr>
+   <tr><th scope="row">Son</th><td>Muhammad Afiq Zahein</td><td>1st born</td></tr>
+   <tr><th scope="row">Daughter</th><td>Nur Azreen Zumaiah</td><td>2nd born</td></tr>
+   <tr><th scope="row">Daughter</th><td>Nur Airis Zahra</td><td>3rd born</td></tr>
+   <tr><th scope="row">Son</th><td>Muhammad Asyraf Zarif</td><td>Last born</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="3">Total: 6 family members</td></tr></tfoot>
+ </table></div></section>
+ <details><summary>Family values</summary><ul class="heart"><li>Respect</li><li>Honesty</li><li>Hard work</li></ul></details>
+</div>
+
+<!-- ================= GALLERY ================= -->
+<div class="page" id="gallery" data-title="Gallery">
+ <h1 tabindex="-1">Gallery</h1>
+ <p>Moments from my family, studies and internship. Pick a category, then click a photo to enlarge it.</p>
+ <div class="filters" role="group" aria-label="Filter gallery by category">
+  <button class="btn alt" type="button" data-f="all" aria-pressed="true">All</button>
+  <button class="btn alt" type="button" data-f="family" aria-pressed="false">Family</button>
+  <button class="btn alt" type="button" data-f="programme" aria-pressed="false">Programme</button>
+  <button class="btn alt" type="button" data-f="internship" aria-pressed="false">Internship</button>
+  <button class="btn alt" type="button" data-f="study" aria-pressed="false">Study</button>
+ </div>
+
+ <section id="gallerygrid" class="gallery">
+  <figure class="gitem reveal" data-c="family"><a href="images/gambar_family_gallery.jpeg" data-lb="gallery" data-cap="With my family"><img src="images/gambar_family_gallery.jpeg" alt="Afiq Zahein together with his family" width="1200" height="900" loading="lazy"></a><figcaption><strong>With my family</strong><br>The people who support me the most.</figcaption></figure>
+  <figure class="gitem reveal" data-c="programme"><a href="images/gambar_program_sulam.jpeg" data-lb="gallery" data-cap="SULAM rehearsal"><img src="images/gambar_program_sulam.jpeg" alt="Course mates during the UiTM-MCMC SULAM programme rehearsal" width="1200" height="900" loading="lazy"></a><figcaption><strong>SULAM rehearsal</strong><br>With my course mates before the programme.</figcaption></figure>
+  <figure class="gitem reveal" data-c="internship"><a href="images/gambar_habis_intern.jpeg" data-lb="gallery" data-cap="End of internship"><img src="images/gambar_habis_intern.jpeg" alt="End of internship with senior officers and my industry supervisor at PPD Petaling Perdana" width="1200" height="900" loading="lazy"></a><figcaption><strong>End of internship</strong><br>With senior officers and my industry supervisor, PPD Petaling Perdana.</figcaption></figure>
+  <figure class="gitem reveal" data-c="internship"><a href="images/gambar_kawan_intern.jpeg" data-lb="gallery" data-cap="Last day at PPD"><img src="images/gambar_kawan_intern.jpeg" alt="Friends at PPD Petaling Perdana on the last day of internship" width="1200" height="900" loading="lazy"></a><figcaption><strong>Last day at PPD</strong><br>With my friends at PPD Petaling Perdana.</figcaption></figure>
+  <figure class="gitem reveal" data-c="internship"><a href="images/gambar_program_mmu_intern.jpeg" data-lb="gallery" data-cap="MMU programme"><img src="images/gambar_program_mmu_intern.jpeg" alt="Afiq Zahein during an internship programme at MMU" width="1200" height="900" loading="lazy"></a><figcaption><strong>MMU programme</strong><br>Taking part in a programme during my internship.</figcaption></figure>
+  <figure class="gitem reveal" data-c="study"><a href="images/gambar_group_assignment.jpeg" data-lb="gallery" data-cap="Group assignment"><img src="images/gambar_group_assignment.jpeg" alt="Group assignment team photo" width="1200" height="900" loading="lazy"></a><figcaption><strong>Group assignment</strong><br>Working with my team on a course project.</figcaption></figure>
+ </section>
+
+ <section id="media" class="grid">
+  <div class="card"><h2>Video: Form 5 classmates</h2>
+   <video class="vid" controls preload="metadata" aria-label="Video of my Form 5 classmates in high school">
+    <source src="media/video_classmates_highschools.mp4" type="video/mp4">
+    Your browser does not support video. <a href="media/video_classmates_highschools.mp4">Download the video</a>.
+   </video>
+   <p><small>My Form 5 classmates in high school. A memory I will always keep.</small></p>
+  </div>
+  <div class="card lav"><h2>Sound</h2>
+   <p><strong>My favourite song: &ldquo;Daisies&rdquo; by Justin Bieber</strong></p>
+   <audio controls preload="none" aria-label="My favourite song, Daisies by Justin Bieber">
+    <source src="media/music.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+   </audio>
+   <p><small>Song by Justin Bieber, included for personal and educational use only.</small></p>
+  </div>
+ </section>
+</div>
+
+<!-- ================= LINKS ================= -->
+<div class="page" id="links" data-title="Useful Links">
+ <h1 tabindex="-1">Useful links</h1>
+ <p>Sites I used while learning. Each opens in a new tab.</p>
+ <section class="linkgrid">
+  <a class="bigcard" href="https://www.uitm.edu.my" target="_blank" rel="noopener noreferrer"><img src="images/gambar_uitm.jpg" alt="Universiti Teknologi MARA" width="640" height="400" loading="lazy"><span><strong>UiTM Official</strong><small>www.uitm.edu.my</small></span></a>
+  <a class="bigcard" href="https://github.com" target="_blank" rel="noopener noreferrer"><img src="images/gambar_github.jpg" alt="GitHub" width="640" height="400" loading="lazy"><span><strong>GitHub</strong><small>github.com</small></span></a>
+  <a class="bigcard" href="https://www.w3schools.com" target="_blank" rel="noopener noreferrer"><img src="images/w3schools.jpg" alt="W3Schools" width="640" height="400" loading="lazy"><span><strong>W3Schools</strong><small>www.w3schools.com</small></span></a>
+ </section>
+ <p>Also see: <a href="#gallery">Gallery</a> | <a href="#sitemap">Site map</a></p>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="page" id="contact" data-title="Contact">
+ <h1 tabindex="-1">Contact me</h1>
+ <section class="grid">
+  <div class="card"><h2>Details</h2>
+   <address><strong>MUHAMMAD AFIQ ZAHEIN BIN ASARULNIZAM</strong><br>Faculty of Information Management, UiTM<br>Email: <a href="mailto:2024425988@student.uitm.edu.my">2024425988@student.uitm.edu.my</a><br>Phone: <a href="tel:+601110383880">011-1038 3880</a><br>GitHub: <a href="https://github.com/afiqzahein" target="_blank" rel="noopener noreferrer">github.com/afiqzahein</a></address>
+  </div>
+  <div class="card lav"><h2>Send a message</h2>
+   <form id="contactForm" novalidate>
+    <label for="cname">Your name</label><input id="cname" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p>
+    <label for="cmail">Your email</label><input id="cmail" type="email" autocomplete="email" required aria-describedby="e-mail"><p class="err" id="e-mail"></p>
+    <label for="cmsg">Message</label><textarea id="cmsg" rows="4" required aria-describedby="e-msg"></textarea><p class="err" id="e-msg"></p>
+    <p><button class="btn" type="submit">Send message</button></p>
+   </form>
+  </div>
+ </section>
+</div>
+
+<!-- ================= SITE MAP ================= -->
+<div class="page" id="sitemap" data-title="Site Map">
+ <h1 tabindex="-1">Site map</h1>
+ <section><ul class="sq">
+  <li><a href="#home">Home</a><ul><li><a href="#about">About me</a></li><li><a href="#skills">Skills</a></li><li><a href="#map">Image map</a></li></ul></li>
+  <li><a href="#biodata">Biodata</a></li>
+  <li><a href="#experience">Experience</a></li>
+  <li><a href="#education">Education</a><ul><li><a href="#results">Results</a></li></ul></li>
+  <li><a href="#family">Family</a></li>
+  <li><a href="#gallery">Gallery</a><ul><li><a href="#media">Video and sound</a></li></ul></li>
+  <li><a href="#links">Useful links</a></li>
+  <li><a href="#contact">Contact</a></li>
+  <li><a href="#reflection">Reflection</a></li>
+ </ul></section>
+ <section class="card lav"><h2>Accessibility statement</h2>
+  <p>Every page has a skip link, alt text on images, keyboard focus outlines, high text contrast, a <strong>text-only mode</strong> and font-size controls in the header. Use the search box in the header to find any page.</p></section>
+ <section class="card"><h2>Website dates</h2>
+  <table><tbody>
+   <tr><th scope="row">Created</th><td>1 December 2026</td></tr>
+   <tr><th scope="row">Last updated</th><td>1 December 2026</td></tr>
+   <tr><th scope="row">Content data collected</th><td>November 2026</td></tr>
+  </tbody></table></section>
+</div>
+
+<!-- ================= REFLECTION ================= -->
+<div class="page" id="reflection" data-title="Reflection">
+ <h1 tabindex="-1">Reflection</h1>
+ <section id="design">
+  <h2>Design choices</h2>
+  <p>I chose a burgundy, purple, white and nude palette because I wanted the website to feel professional but still warm. I followed the 60-30-10 rule: warm white and nude fill most of the screen, purple frames the header, footer and key cards, and burgundy is kept for buttons and links so they stand out. I also checked the contrast between text and background so the pages stay easy to read.</p>
+  <div class="tw"><table><caption>Colour palette</caption>
+   <thead><tr><th scope="col">Role</th><th scope="col">Colour</th><th scope="col">Hex</th><th scope="col">Used for</th></tr></thead>
+   <tbody>
+    <tr><td>Primary 60%</td><td>Warm white</td><td>#FBF7F4</td><td>Page background</td></tr>
+    <tr><td>Primary 60%</td><td>Nude</td><td>#F0E2D6</td><td>Cards, surfaces</td></tr>
+    <tr><td>Secondary 30%</td><td>Deep purple</td><td>#4B2A5E</td><td>Header, footer, headings</td></tr>
+    <tr><td>Secondary 30%</td><td>Plum</td><td>#6B4A7E</td><td>Accents, bars</td></tr>
+    <tr><td>Accent 10%</td><td>Burgundy</td><td>#7A1E3A</td><td>Buttons, links</td></tr>
+    <tr><td>Text</td><td>Dark aubergine</td><td>#2A1A2E</td><td>Body text</td></tr>
+   </tbody></table></div>
+  <p>I kept the navigation bar, search box and site map the same on every page so visitors do not get lost. I also added a text-only mode, adjustable text size and alt text on every image, because I wanted the site to be usable for more people.</p>
+  <p>For movement, I used small touches instead of heavy effects: skill bars that fill as they scroll into view, an interactive map that highlights each shape on hover, and a gallery with category filters and a lightbox. I wanted the pages to feel alive without distracting from the content.</p>
+  <p>I used real photos of my family, schools, internship and friends so the website shows my own story, not a generic template.</p>
+ </section>
+ <section><h2>Challenges</h2><ol><li>Keeping the navigation the same on every page.</li><li>Making the interactive map shapes line up and respond to hover and keyboard.</li><li>Writing JavaScript for the clock and search without libraries.</li></ol></section>
+ <section><h2>Lessons learned</h2><ul class="heart"><li>Plan the structure before writing code.</li><li>Accessibility helps everyone, not only some users.</li><li>Comments and clear file names save time.</li><li>Testing every link on GitHub Pages catches path mistakes early.</li></ul></section>
+</div>
+
+</main>
+
+<button class="btn" id="up" type="button">Back to top</button>
+
+<footer>
+ <p><strong>Statement of responsibility:</strong> This website is created and owned by Afiq Zahein (2024425988), Universiti Teknologi MARA (UiTM) Cawangan Johor, for the course IMD318. All content is my own work.</p>
+ <p>Created: <time datetime="2026-12-01">1 December 2026</time> | Last updated: <time datetime="2026-12-01">1 December 2026</time> | Contact: <a href="mailto:2024425988@student.uitm.edu.my">2024425988@student.uitm.edu.my</a> | <a href="#sitemap">Site map</a></p>
+</footer>
+
+<!-- Lightbox -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+ <img id="lbimg" alt="">
+ <p id="lbcap"></p>
+ <div class="lbnav">
+  <button type="button" id="lbprev">&laquo; Previous</button>
+  <button type="button" id="lbclose">Close</button>
+  <button type="button" id="lbnext">Next &raquo;</button>
+ </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var root=document.documentElement;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+/* ---------- Toast ---------- */
+var toast=$('#toast'),tt;
+function say(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},3200)}
+
+/* ---------- Router (one file, many "pages") ---------- */
+var pages=$$('.page');
+var navLinks=$$('.top nav a');
+function show(hash){
+  var id=decodeURIComponent((hash||'').replace(/^#/,''));
+  if(id==='main')return;
+  var el=id?document.getElementById(id):null;
+  if(!el)el=$('#home');
+  var page=el.classList.contains('page')?el:el.closest('.page');
+  if(!page){return}
+  pages.forEach(function(p){p.classList.toggle('active',p===page)});
+  navLinks.forEach(function(a){
+    if(a.getAttribute('href')==='#'+page.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  document.title=page.getAttribute('data-title')+' | Afiq Zahein | IMD318';
+  if(el===page){
+    window.scrollTo(0,0);
+    var h=$('h1',page);if(h)h.focus({preventScroll:true});
+  }else{
+    el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  }
+  observe(page);
+}
+window.addEventListener('hashchange',function(){show(location.hash)});
+$('#skiplink').addEventListener('click',function(e){e.preventDefault();$('#main').focus();$('#main').scrollIntoView()});
+$('#up').addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+
+/* ---------- Scroll reveal + skill bars ---------- */
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(!en.isIntersecting)return;
+    var t=en.target;io.unobserve(t);t.classList.add('in');
+    if(t.classList.contains('bar')){
+      var pct=t.previousElementSibling&&$('.pct',t.previousElementSibling);
+      if(pct)count(pct);
+    }
+  });
+},{threshold:.2}):null;
+function observe(page){
+  $$('.reveal,.bar',page).forEach(function(t){
+    if(t.classList.contains('in'))return;
+    if(io)io.observe(t);else t.classList.add('in');
+  });
+}
+function count(el){
+  var to=+el.getAttribute('data-to'),n=0;
+  if(reduce){el.textContent=to+'%';return}
+  el.textContent='0%';
+  var step=setInterval(function(){n+=Math.max(1,Math.round(to/40));if(n>=to){n=to;clearInterval(step)}el.textContent=n+'%'},25);
+}
+
+/* ---------- Clock, date and greeting (Malaysia time) ---------- */
+var TZ='Asia/Kuala_Lumpur';
+var fT=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+var fD=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'long',day:'numeric',month:'long',year:'numeric'});
+var fH=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'numeric',hour12:false});
+function tick(){
+  var d=new Date();
+  $('#clock').textContent=fT.format(d);
+  $('#today').textContent=fD.format(d);
+  var h=parseInt(fH.format(d),10)%24;
+  $('#greet').textContent=h<12?'Good morning!':h<18?'Good afternoon!':'Good evening!';
+}
+tick();setInterval(tick,1000);
+
+/* ---------- Typing effect ---------- */
+(function(){
+  var el=$('#typed');if(!el||reduce)return;
+  var words=['Information Management student','avid futsal player','enthusiast of clean web design','organiser of databases and metadata'];
+  var w=0,c=0,del=false;
+  function loop(){
+    var word=words[w];
+    el.textContent=word.slice(0,c);
+    if(!del&&c===word.length){del=true;return setTimeout(loop,1800)}
+    if(del&&c===0){del=false;w=(w+1)%words.length}
+    c+=del?-1:1;
+    setTimeout(loop,del?35:70);
+  }
+  loop();
+})();
+
+/* ---------- Interactive map ---------- */
+(function(){
+  var info=$('#mapinfo'),def=info.textContent;
+  $$('.mapwrap a').forEach(function(a){
+    var msg=a.getAttribute('data-info');
+    ['mouseenter','focus'].forEach(function(ev){a.addEventListener(ev,function(){info.textContent=a.getAttribute('aria-label')+': '+msg})});
+    ['mouseleave','blur'].forEach(function(ev){a.addEventListener(ev,function(){info.textContent=def})});
+  });
+})();
+
+/* ---------- Search ---------- */
+(function(){
+  var dl=$('#pagelist'),input=$('#search');
+  pages.forEach(function(p){var o=document.createElement('option');o.value=p.getAttribute('data-title');dl.appendChild(o)});
+  function go(){
+    var q=input.value.trim().toLowerCase();if(!q)return;
+    var hit=pages.filter(function(p){return p.getAttribute('data-title').toLowerCase()===q})[0]
+      ||pages.filter(function(p){return p.getAttribute('data-title').toLowerCase().indexOf(q)>-1})[0]
+      ||pages.filter(function(p){return p.textContent.toLowerCase().indexOf(q)>-1})[0];
+    if(hit){location.hash='#'+hit.id;input.value='';input.blur()}
+    else say('No results for "'+input.value.trim()+'".');
+  }
+  input.addEventListener('change',go);
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go()}});
+})();
+
+/* ---------- Text-only mode and font size ---------- */
+(function(){
+  var btn=$('#textonly');
+  function setText(on){root.classList.toggle('textonly',on);btn.setAttribute('aria-pressed',on);store('textonly',on?'1':'0')}
+  btn.addEventListener('click',function(){var on=!root.classList.contains('textonly');setText(on);say(on?'Text-only mode on':'Text-only mode off')});
+  if(store('textonly')==='1')setText(true);
+  var size=parseInt(store('fsize'),10)||100;
+  function setSize(s){size=Math.max(80,Math.min(150,s));root.style.fontSize=size+'%';store('fsize',String(size))}
+  setSize(size);
+  $('#fplus').addEventListener('click',function(){setSize(size+10)});
+  $('#fminus').addEventListener('click',function(){setSize(size-10)});
+})();
+
+/* ---------- Gallery filter ---------- */
+(function(){
+  var btns=$$('.filters button'),items=$$('.gitem');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-f');
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    items.forEach(function(it){it.hidden=!(f==='all'||it.getAttribute('data-c')===f)});
+  })});
+})();
+
+/* ---------- Lightbox (education + gallery) ---------- */
+(function(){
+  var lb=$('#lb'),img=$('#lbimg'),cap=$('#lbcap'),list=[],i=0,opener=null;
+  function render(){
+    var a=list[i];
+    img.src=a.getAttribute('href');
+    img.alt=(($('img',a)||{}).alt||'')+' (full size)';
+    cap.textContent=a.getAttribute('data-cap')+' ('+(i+1)+' / '+list.length+')';
+  }
+  function open(a){
+    var g=a.getAttribute('data-lb');
+    list=$$('a[data-lb="'+g+'"]').filter(function(x){var f=x.closest('figure');return !(f&&f.hidden)});
+    i=Math.max(0,list.indexOf(a));opener=a;render();
+    lb.classList.add('open');$('#lbclose').focus();
+  }
+  function close(){lb.classList.remove('open');img.removeAttribute('src');if(opener)opener.focus()}
+  function move(d){i=(i+d+list.length)%list.length;render()}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[data-lb]');
+    if(a){e.preventDefault();open(a)}
+  });
+  $('#lbclose').addEventListener('click',close);
+  $('#lbprev').addEventListener('click',function(){move(-1)});
+  $('#lbnext').addEventListener('click',function(){move(1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowLeft')move(-1);
+    else if(e.key==='ArrowRight')move(1);
+  });
+})();
+
+/* ---------- Contact form ---------- */
+(function(){
+  var f=$('#contactForm');
+  function check(id,errId,msg,test){
+    var el=$('#'+id),er=$('#'+errId),ok=test(el.value.trim());
+    el.setAttribute('aria-invalid',!ok);er.textContent=ok?'':msg;return ok;
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var a=check('cname','e-name','Please enter your name.',function(v){return v.length>1});
+    var b=check('cmail','e-mail','Please enter a valid email address.',function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)});
+    var c=check('cmsg','e-msg','Please write a message.',function(v){return v.length>2});
+    if(!(a&&b&&c)){say('Please fix the highlighted fields.');return}
+    var body='Name: '+$('#cname').value.trim()+'\nEmail: '+$('#cmail').value.trim()+'\n\n'+$('#cmsg').value.trim();
+    say('Thank you! Your email app will open to send the message.');
+    window.location.href='mailto:2024425988@student.uitm.edu.my?subject='+encodeURIComponent('Message from '+$('#cname').value.trim())+'&body='+encodeURIComponent(body);
+    f.reset();
+  });
+})();
+
+/* ---------- Start ---------- */
+show(location.hash);
+})();
+</script>
+</body>
+</html>
