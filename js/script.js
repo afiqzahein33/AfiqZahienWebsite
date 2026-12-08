@@ -35,11 +35,13 @@ if($("fplus"))$("fplus").onclick=function(){s.f=Math.min(1.4,(s.f||1)+.1);apply(
 if($("fminus"))$("fminus").onclick=function(){s.f=Math.max(.8,(s.f||1)-.1);apply();};
 /* 6. Back-to-top button */
 var up=$("up");if(up){window.addEventListener("scroll",function(){up.style.display=scrollY>400?"inline-block":"none";});}
-/* 7. Contact form validation */
+/* 7. Contact form: validate, then open the visitor's email app with the message */
 var f=$("contactForm");if(f){f.addEventListener("submit",function(e){e.preventDefault();
- var n=$("cname").value.trim(),m=$("cmail").value.trim();
+ var n=$("cname").value.trim(),m=$("cmail").value.trim(),msg=$("cmsg").value.trim();
  if(n.length<2||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){toast("Please enter your name and a valid email.");return;}
- toast("Thank you, "+n+"! Your message is ready to send.");f.reset();});}
+ toast("Thank you, "+n+"! Opening your email app...");
+ location.href="mailto:afiqzahein33@gmail.com?subject="+encodeURIComponent("Message from "+n+" (via your website)")+"&body="+encodeURIComponent(msg+"\n\nFrom: "+n+" ("+m+")");
+ f.reset();});}
 /* 8. Play chime */
 var pc=$("playchime");if(pc)pc.onclick=function(){new Audio(root+"media/chime.wav").play();toast("Chime played.");};
 /* 9. Skill bars: animate when scrolled into view + count-up percentage */
