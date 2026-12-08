@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Personal resume and biodata website of Afiq Zahein, UiTM Information Management student.">
+<meta name="author" content="Afiq Zahein">
+<title>Home | Afiq Zahein | IMD318</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-root="">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+ <a class="brand" href="index.html">Afiq Zahein<small>IMD318 Personal Website</small></a>
+ <nav aria-label="Main navigation"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="pages/biodata.html">Biodata</a></li><li><a href="pages/experience.html">Experience</a></li><li><a href="pages/education.html">Education</a></li><li><a href="pages/family.html">Family</a></li><li><a href="pages/gallery.html">Gallery</a></li><li><a href="pages/links.html">Links</a></li><li><a href="pages/contact.html">Contact</a></li><li><a href="pages/sitemap.html">Site Map</a></li><li><a href="pages/reflection.html">Reflection</a></li></ul></nav>
+ <div class="tools" role="group" aria-label="Search and accessibility tools">
+  <input id="search" list="pagelist" type="search" placeholder="Search site..." aria-label="Search this site"><datalist id="pagelist"></datalist>
+  <button id="textonly" type="button" title="Toggle text-only mode">Text-only</button>
+  <button id="fminus" type="button" aria-label="Smaller text">A-</button><button id="fplus" type="button" aria-label="Larger text">A+</button>
+ </div>
+</header>
+<main id="main">
+
+<section class="hero" id="top">
+ <div>
+  <p id="greet">Welcome!</p>
+  <h1>Hi, I am Afiq Zahein</h1>
+  <p class="lead">I am an <span id="typed" aria-label="Information Management student">Information Management student</span></p>
+  <p>I like keeping things organised, designing clean pages, and making information simple to read</p>
+  <a class="btn" href="pages/contact.html">Let's be friends!</a>
+  <a class="btn alt" href="pages/biodata.html">Get to know me</a>
+  <div class="clock" aria-label="Current time in Malaysia"><span id="today"></span><b id="clock">--:--:--</b></div>
+ </div>
+ <img src="images/biodata_picture.jpeg" alt="Potret Afiq Zahein" width="540" height="1170">
+</section>
+
+<section id="highlights" class="card lav">
+    <section id="facts" class="facts" aria-label="Quick facts">
+ <div class="fact"><b class="count" data-to="3.28" data-dec="2">0</b><span>Current CGPA</span></div>
+ <div class="fact"><b class="count" data-to="4">0</b><span>Semesters completed</span></div>
+ <div class="fact"><b class="count" data-to="2">0</b><span>Work experiences</span></div>
+</section>
+ <h2>Three things to know first</h2>
+ <ol>
+  <li>Jump to <a href="#about">About me</a>, where I explain what drives me.</li>
+  <li>See my <a href="#skills">skills</a> with proficiency levels.</li>
+  <li>Click the <a href="#map">interactive map</a> to explore my story.</li>
+ </ol>
+</section>
+
+<section id="about">
+ <h2>About me</h2>
+ <p>I am a <strong>Diploma in Information Management</strong> student at <abbr title="Universiti Teknologi MARA">UiTM</abbr> who enjoys organising <em>databases and metadata</em>, as well as building websites because it lets me explore my <u>creative side</u>. Real-world work experience has taught me how to stay committed, show up on time, build good relationships with everyone around me, and stay actively involved rather than staying in the background.</p>
+ <p>Outside of work and study, I recharge through daily futsal, workouts, running, reading, and listening to R&amp;B music. Looking ahead, I plan to continue my studies at the degree level before stepping straight into full-time work and taking <span style="color:#7A1E3A;font-weight:700">full responsibility for every role given to me</span>.</p>
+</section>
+
+<section id="skills" class="grid">
+ <div class="card">
+  <h2>Skills</h2>
+   <p class="sk">HTML <span class="pct" data-to="70">0%</span></p><div class="bar"><i style="--w:70%"></i></div>
+  <p class="sk">CSS <span class="pct" data-to="60">0%</span></p><div class="bar"><i style="--w:60%"></i></div>
+  <p class="sk">JavaScript (basic) <span class="pct" data-to="50">0%</span></p><div class="bar"><i style="--w:50%"></i></div>
+  <p class="sk">Records and information management <span class="pct" data-to="85">0%</span></p><div class="bar"><i style="--w:85%"></i></div>
+  <p class="sk">Microsoft Office <span class="pct" data-to="88">0%</span></p><div class="bar"><i style="--w:88%"></i></div>
+  <p class="sk">Microsoft Excel <span class="pct" data-to="85">0%</span></p><div class="bar"><i style="--w:85%"></i></div>
+</div>
+</section>
+
+<section id="map">
+ <h2>Explore my story</h2>
+ <p>Hover or tab to a shape to preview it, then click to open the page.</p>
+ <div class="mapwrap">
+  <img id="mapimg" src="images/map.svg" usemap="#storymap" alt="Clickable map with three shapes: Biodata, Experience and Education" width="600" height="300">
+  <div class="hl" id="hl" aria-hidden="true"></div>
+ </div>
+ <map name="storymap" id="storymap">
+    <area shape="rect" coords="30,75,180,225" href="pages/biodata.html" alt="Biodata" data-info="Personal details, goals and my profile card.">
+  <area shape="circle" coords="300,150,75" href="pages/experience.html" alt="Experience" data-info="My internship and project roles in a timeline table.">
+  <area shape="rect" coords="420,75,570,225" href="pages/education.html" alt="Education" data-info="Learning path, academic results and skills matrix.">
+ </map>
+ <p id="mapinfo" class="card lav" aria-live="polite">Hover over a shape to see what is inside.</p>
+</section>
+<p><a href="pages/gallery.html" class="btn">See my gallery</a></p>
+
+</main>
+<a class="btn" id="up" href="#main">Back to top</a>
+<footer>
+ <p><strong>Statement of responsibility:</strong> This website is created and owned by Afiq Zahein (2024425988), Universiti Teknologi MARA (UiTM) Cawangan Johor, for the course IMD318. All content is my own work.</p>
+ <p>Created: <time datetime="2026-12-01">1 December 2026</time> | Last updated: <time datetime="2026-12-01">1 December 2026</time> | Contact: <a href="mailto:afiqzahein33@gmail.com">afiqzahein33@gmail.com</a> | <a href="pages/sitemap.html">Site map</a></p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/script.js"></script>
+</body>
+</html>
